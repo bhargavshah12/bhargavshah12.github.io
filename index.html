@@ -7,6 +7,7 @@
   <title>18th Birthday Scavenger Hunt</title>
 
   <style>
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -16,6 +17,7 @@
 
     body {
       min-height: 100vh;
+
       display: flex;
       justify-content: center;
       align-items: center;
@@ -28,12 +30,19 @@
       max-width: 700px;
 
       background: white;
+
       padding: 35px;
 
       border-radius: 20px;
 
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+      box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.25);
+
+      position: relative;
+
+      overflow: hidden;
     }
+
 
     /* =========================
        TITLE PAGE
@@ -47,15 +56,19 @@
     .title {
       font-size: 38px;
       color: #333;
+
       margin-bottom: 20px;
+
       line-height: 1.2;
     }
 
     .subtitle {
       font-size: 20px;
       color: #777;
+
       margin-bottom: 30px;
     }
+
 
     /* =========================
        QUESTION PAGE
@@ -67,33 +80,84 @@
 
     .question-number {
       text-align: center;
+
       color: #777;
-      margin-bottom: 25px;
+
+      margin-bottom: 10px;
     }
+
+
+    /* =========================
+       PROGRESS BAR
+       ========================= */
+
+    .progress-container {
+      width: 100%;
+
+      height: 10px;
+
+      background: #e5e5e5;
+
+      border-radius: 10px;
+
+      margin-bottom: 30px;
+
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+
+      width: 0%;
+
+      background: linear-gradient(
+        90deg,
+        #f6c945,
+        #f39c12
+      );
+
+      border-radius: 10px;
+
+      transition: width 0.4s ease;
+    }
+
 
     .question {
       font-size: 26px;
+
       font-weight: bold;
+
       color: #222;
+
       margin-bottom: 25px;
     }
 
+
+    /* =========================
+       ANSWERS
+       ========================= */
+
     .answers {
       display: flex;
+
       flex-direction: column;
+
       gap: 12px;
     }
 
     .answer {
       width: 100%;
+
       padding: 16px;
 
       border: 2px solid #ddd;
+
       border-radius: 10px;
 
       background: white;
 
       cursor: pointer;
+
       font-size: 17px;
 
       transition: 0.2s;
@@ -101,24 +165,41 @@
 
     .answer:hover {
       background: #f0f0ff;
+
       border-color: #667eea;
     }
 
+
+    /* WRONG ANSWER */
+
     .answer.wrong {
       background: #e74c3c;
+
       color: white;
+
       border-color: #e74c3c;
 
       animation: shake 0.3s;
     }
 
+
+    /* CORRECT ANSWER */
+
     .answer.correct {
       background: #2ecc71;
+
       color: white;
+
       border-color: #2ecc71;
     }
 
+
+    /* =========================
+       SHAKE ANIMATION
+       ========================= */
+
     @keyframes shake {
+
       0% {
         transform: translateX(0);
       }
@@ -138,7 +219,9 @@
       100% {
         transform: translateX(0);
       }
+
     }
+
 
     /* =========================
        INFORMATION PAGE
@@ -150,14 +233,19 @@
 
     .info-title {
       text-align: center;
+
       font-size: 28px;
+
       color: #333;
+
       margin-bottom: 20px;
     }
 
     .info-text {
       font-size: 19px;
+
       line-height: 1.7;
+
       color: #444;
 
       background: #f5f5f5;
@@ -171,6 +259,7 @@
       min-height: 150px;
     }
 
+
     /* =========================
        BUTTONS
        ========================= */
@@ -181,6 +270,7 @@
       padding: 16px;
 
       border: none;
+
       border-radius: 10px;
 
       background: #667eea;
@@ -196,8 +286,10 @@
 
     .main-button:hover {
       background: #5568d9;
+
       transform: translateY(-2px);
     }
+
 
     /* =========================
        RESULT PAGE
@@ -205,25 +297,72 @@
 
     #result-page {
       display: none;
+
       text-align: center;
     }
 
     #result-page h2 {
       font-size: 32px;
+
       margin-bottom: 15px;
     }
 
     #result-page p {
       font-size: 20px;
+
       margin-bottom: 25px;
+    }
+
+
+    /* =========================
+       GOLDEN CONFETTI
+       ========================= */
+
+    .confetti {
+      position: fixed;
+
+      width: 10px;
+
+      height: 10px;
+
+      top: -20px;
+
+      z-index: 9999;
+
+      pointer-events: none;
+
+      animation: confetti-fall linear forwards;
+    }
+
+    @keyframes confetti-fall {
+
+      0% {
+        transform:
+          translateY(0)
+          rotate(0deg);
+
+        opacity: 1;
+      }
+
+      100% {
+        transform:
+          translateY(110vh)
+          rotate(720deg);
+
+        opacity: 0;
+      }
+
     }
 
   </style>
 </head>
 
+
 <body>
 
+
   <div class="container">
+
 
     <!-- =========================
          TITLE PAGE
@@ -261,10 +400,24 @@
         id="question-number">
       </div>
 
+
+      <!-- PROGRESS BAR -->
+
+      <div class="progress-container">
+
+        <div
+          class="progress-bar"
+          id="progress-bar">
+        </div>
+
+      </div>
+
+
       <div
         class="question"
         id="question">
       </div>
+
 
       <div
         class="answers"
@@ -281,7 +434,7 @@
     <div id="info-page">
 
       <div class="info-title">
-        🔎 Clue
+        🔎 Riddle
       </div>
 
       <div
@@ -306,7 +459,10 @@
 
     <div id="result-page">
 
-      <h2>🎉 Scavenger Hunt Complete!</h2>
+      <h2>
+        🎉 Scavenger Hunt Complete!
+        Happy Birthday Shreena!
+      </h2>
 
       <p id="score-text"></p>
 
@@ -320,13 +476,15 @@
 
     </div>
 
+
   </div>
 
 
   <script>
 
+
     // =========================================
-    // 18 BLANK QUESTIONS
+    // 18 QUESTIONS
     // =========================================
 
     const questions = [
@@ -335,126 +493,132 @@
         question: "What is Shreena's favorite Color?",
         answers: ["Blue", "Orange", "Black", "Red"],
         correct: 0,
-        info: ""
+        info: "I have a sink on top and doors down below. You stand in front of me to brush your teeth."
       },
 
       {
         question: "What is Shreena's favorite Food?",
-        answers: ["a", "b", "c", "d"],
+        answers: ["Dal & Rice", "Eggplant shaak", "Pizza", "Subway"],
         correct: 0,
-        info: ""
+        info: "I have no doors, but I have six drawers. I sit in a bedroom to hold  folded shirts and socks."
       },
 
       {
         question: "What is Shreena's favorite Dessert?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
+        answers: ["Chocolate Ice Cream", "Vanilla Ice Cream", "Mint Chip Ice Cream", "Butterscotch Ice Cream"],
+        correct: 2,
+        info: "I am the very top box under your desk. I am the easiest to reach, and I hold your favorite pens and most important papers."
+      },
+
+    {
+        question: "What is Shreena's favorite Book Series",
+        answers: ["Percy Jackson", "Twilight", "Harry Potter", "The Maze Runner"],
+        correct: 2,
+        info: "I have shelves but no doors. I hold many stories but I can never speak.                    Hint* Bhargav's Room"
       },
 
       {
+        question: "What is Shreena's favorite soda?",
+        answers: ["Sherly Temple", "Fanta", "Dr. Pepper", "Sprite"],
+        correct: 0,
+        info: "I am soft and fluffy on your bed. You rest your head on me when you go to sleep."
+      },
+
+        {
         question: "What is Shreena's favorite Movie?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
+        answers: ["Hunger Games", "Divergent", "The Lord of the Rings", "The Godfather"],
+        correct: 1,
+        info: "I have a flat screen but I am not a computer. I show you movies and cartoons, but I cannot see you. Hint*                    Downstairs"
       },
-
-      {
-        question: "Who is Shreena's favorite musical artist?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
-      },
-
-      {
-        question: "What is Shreena's favorite song right now?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
-      },
-
       {
         question: "What is Shreena's dream vacation destination?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
+        answers: ["Cancun", "Punta Cana", "Italy", "Greece"],
+        correct: 3,
+        info: "I have shelves and doors in the kitchen. You reach your hands inside me to grab your cereal and snacks."
       },
 
       {
         question: "What is Shreena's biggest pet peeve?",
-        answers: ["a", "b", "c", "d"],
+        answers: ["Stuff inside of her Nails", "Loud Eating Noises", "Not Closing Shreena's Door", "Others distracted when talking to Shreena"],
         correct: 0,
-        info: ""
+        info: "You reach your hands inside me to turn the knobs. I rain down warm water to get you clean."
       },
 
       {
-        question: "Witch one of these is something Shreena absolutely hates?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
+        question: "Which one of these is something Shreena absolutely hates?",
+        answers: [
+          "Bieng asked to do things Repeatedly", "People waking her up from her Sleep", "Getting a Mosquito bite", "Slow Driver in front of her"
+        ],
+        correct: 1,
+        info: "I have small doors and sit in a quiet place. You reach your hands inside me to light a lamp and say a prayer."
       },
 
       {
-        question: "What is Shreena's favorite childhood memory?",
-        answers: ["a", "b", "c", "d"],
+        question: "What is Shreena's favorite Free-time activity?",
+        answers: ["Doing Nails", "Sleeping", "Watching Movie", "Walking"],
         correct: 0,
-        info: ""
+        info: "______ ______ on the wall, whose the fairest of them all?"
       },
 
       {
         question: "What was Shreena's favorite subject in school?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
+        answers: ["Comp-Sci", "Health", "Math", "Chemistry"],
+        correct: 3,
+        info: "I sit in the living room with no back or arms. You reach your hands out to rest your feet on me."
       },
 
       {
         question: "What is Shreena's dream job?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
+        answers: ["Oncologist", "Dermatologist", "Pediatrition", "Cardiologist"],
+        correct: 1,
+        info: "I stand on your desk in a little frame. You reach your hands out to move me, but you look at me to see a beautiful picture."
       },
 
       {
         question: "If Shreena could have any superpower, what would she choose?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
+        answers: ["Ability to Fly", "Invisibility", "Teleportation", "Time Freeze"],
+        correct: 2,
+        info: "I sit at the very bottom of the house. You reach your hands out to turn on the light before you walk down into my dark room."
       },
 
       {
         question: "What is something Shreena could never live without?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
+        answers: ["Sleep", "Bed", "Phone", "Toilet"],
+        correct: 1,
+        info: "You reach your hands out to pull me up to your chin. I keep you warm and cozy while you sleep."
       },
 
       {
         question: "What is Shreena's most embarrassing habit?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
+        answers: ["Can't sleep without lights on", "Falls asleep in the bathroom", "Re-wears pairs of socks without washing", "Takes her phone everywhere she goes"],
+        correct: 2,
+        info: "You walk down the stairs and reach your hands inside me. I sit in the dark at the bottom of the house to hold all of your extra clothes."
       },
 
       {
-        question: "If Shreena could meet any celebrity, who would she meet?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
+        question: "Who is Shreena's Favorite Family Member? (A Joke LOL)",
+        answers: ["Bhargav", "Pranav", "Unnati", "Shreena"],
+        correct: 3,
+        info: "You reach your hands out to turn on the tap. I am the room where you wash your face and brush your teeth."
       },
 
       {
         question: "What is one thing on Shreena's bucket list?",
-        answers: ["a", "b", "c", "d"],
-        correct: 0,
-        info: ""
+        answers: [
+          "Read 50 Books",
+          "See the Northen Lights",
+          "Sleep for 24hrs straight",
+          "Visit the Colloseum"
+        ],
+        correct: 1,
+        info: "You reach your hands inside me to pull me open. I am a kitchen drawer with a clear glass front, and I hold all your drinking glasses."
       },
 
       {
         question: "What does Shreena want to accomplish before she turns 19?",
-       answers: ["a", "b", "c", "d"],
+        answers: ["Lose 5 Lbs of weight", "Getting more sleep daily", "Become a better Driver", "Do her own Chores"],
         correct: 0,
-        info: ""
+        info: "You reach your hands down into the dark open space. I am the area right under your desk where you stretch out your legs."
       }
 
     ];
@@ -465,6 +629,7 @@
     // =========================================
 
     let currentQuestion = 0;
+
     let score = 0;
 
 
@@ -496,6 +661,9 @@
     const infoText =
       document.getElementById("info-text");
 
+    const progressBar =
+      document.getElementById("progress-bar");
+
 
     // =========================================
     // START BUTTON
@@ -508,11 +676,67 @@
         titlePage.style.display = "none";
 
         currentQuestion = 0;
+
         score = 0;
 
         showQuestion();
 
       };
+
+
+    // =========================================
+    // SHUFFLE ANSWERS
+    // =========================================
+
+    function shuffleAnswers(questionData) {
+
+      /*
+        Create a new array so the original
+        question data isn't changed.
+      */
+
+      const shuffled = questionData.answers.map(
+        (answer, index) => {
+
+          return {
+            text: answer,
+
+            originalIndex: index
+          };
+
+        }
+      );
+
+
+      /*
+        Fisher-Yates shuffle
+      */
+
+      for (
+        let i = shuffled.length - 1;
+        i > 0;
+        i--
+      ) {
+
+        const j =
+          Math.floor(Math.random() * (i + 1));
+
+
+        [
+          shuffled[i],
+          shuffled[j]
+        ] =
+        [
+          shuffled[j],
+          shuffled[i]
+        ];
+
+      }
+
+
+      return shuffled;
+
+    }
 
 
     // =========================================
@@ -522,12 +746,16 @@
     function showQuestion() {
 
       titlePage.style.display = "none";
+
       questionPage.style.display = "block";
+
       infoPage.style.display = "none";
+
       resultPage.style.display = "none";
 
 
-      const q = questions[currentQuestion];
+      const q =
+        questions[currentQuestion];
 
 
       questionNumber.textContent =
@@ -537,25 +765,50 @@
         questions.length;
 
 
-      question.textContent = q.question;
+      // UPDATE PROGRESS BAR
+
+      const progress =
+        (currentQuestion / questions.length) * 100;
+
+
+      progressBar.style.width =
+        progress + "%";
+
+
+      question.textContent =
+        q.question;
 
 
       answers.innerHTML = "";
 
 
-      q.answers.forEach((answer, index) => {
+      /*
+        Shuffle the choices
+      */
+
+      const shuffledAnswers =
+        shuffleAnswers(q);
+
+
+      shuffledAnswers.forEach(answer => {
 
         const button =
           document.createElement("button");
 
-        button.textContent = answer;
+
+        button.textContent =
+          answer.text;
+
 
         button.classList.add("answer");
 
 
         button.onclick = function() {
 
-          checkAnswer(button, index);
+          checkAnswer(
+            button,
+            answer.originalIndex
+          );
 
         };
 
@@ -573,16 +826,20 @@
 
     function checkAnswer(button, index) {
 
-      const q = questions[currentQuestion];
+      const q =
+        questions[currentQuestion];
 
 
+      // =======================================
       // WRONG ANSWER
+      // =======================================
 
       if (index !== q.correct) {
 
         button.classList.add("wrong");
 
-        button.style.pointerEvents = "none";
+        button.style.pointerEvents =
+          "none";
 
 
         setTimeout(function() {
@@ -593,14 +850,23 @@
 
 
         return;
+
       }
 
 
+      // =======================================
       // CORRECT ANSWER
+      // =======================================
 
       button.classList.add("correct");
 
+
       score++;
+
+
+      // GOLDEN CONFETTI 🎉
+
+      createConfetti();
 
 
       // Disable all answers
@@ -609,7 +875,8 @@
         .querySelectorAll(".answer")
         .forEach(answer => {
 
-          answer.style.pointerEvents = "none";
+          answer.style.pointerEvents =
+            "none";
 
         });
 
@@ -620,7 +887,109 @@
 
         showInfoPage();
 
-      }, 700);
+      }, 1000);
+
+    }
+
+
+    // =========================================
+    // GOLDEN CONFETTI
+    // =========================================
+
+    function createConfetti() {
+
+      const colors = [
+        "#FFD700",
+        "#FFC107",
+        "#FFDF00",
+        "#F5C400",
+        "#FFF1A8"
+      ];
+
+
+      /*
+        Create 100 pieces of confetti
+      */
+
+      for (let i = 0; i < 100; i++) {
+
+        const confetti =
+          document.createElement("div");
+
+
+        confetti.classList.add(
+          "confetti"
+        );
+
+
+        // Random horizontal position
+
+        confetti.style.left =
+          Math.random() * 100 + "vw";
+
+
+        // Random size
+
+        const size =
+          Math.random() * 8 + 5;
+
+
+        confetti.style.width =
+          size + "px";
+
+
+        confetti.style.height =
+          size * 1.5 + "px";
+
+
+        // Random gold color
+
+        confetti.style.backgroundColor =
+          colors[
+            Math.floor(
+              Math.random() *
+              colors.length
+            )
+          ];
+
+
+        // Random fall speed
+
+        confetti.style.animationDuration =
+          (Math.random() * 2 + 2) + "s";
+
+
+        // Random starting delay
+
+        confetti.style.animationDelay =
+          Math.random() * 0.3 + "s";
+
+
+        // Random rotation
+
+        confetti.style.transform =
+          "rotate(" +
+          Math.random() * 360 +
+          "deg)";
+
+
+        document.body.appendChild(
+          confetti
+        );
+
+
+        /*
+          Remove confetti after
+          animation finishes
+        */
+
+        setTimeout(function() {
+
+          confetti.remove();
+
+        }, 4500);
+
+      }
 
     }
 
@@ -632,14 +1001,18 @@
     function showInfoPage() {
 
       questionPage.style.display = "none";
+
       infoPage.style.display = "block";
+
       resultPage.style.display = "none";
 
 
-      const q = questions[currentQuestion];
+      const q =
+        questions[currentQuestion];
 
 
-      infoText.textContent = q.info;
+      infoText.textContent =
+        q.info;
 
     }
 
@@ -655,7 +1028,10 @@
         currentQuestion++;
 
 
-        if (currentQuestion < questions.length) {
+        if (
+          currentQuestion <
+          questions.length
+        ) {
 
           showQuestion();
 
@@ -677,12 +1053,22 @@
     function showResult() {
 
       titlePage.style.display = "none";
+
       questionPage.style.display = "none";
+
       infoPage.style.display = "none";
+
       resultPage.style.display = "block";
 
 
-      document.getElementById("score-text").innerHTML =
+      // Fill progress bar completely
+
+      progressBar.style.width = "100%";
+
+
+      document
+        .getElementById("score-text")
+        .innerHTML =
 
         "You completed all " +
         "<strong>" +
@@ -702,6 +1088,7 @@
       .onclick = function() {
 
         currentQuestion = 0;
+
         score = 0;
 
         showQuestion();
